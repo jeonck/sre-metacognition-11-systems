@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11-Week Study Plan — SRE Metacognition</title>
+<meta name="description" content="An 11-week SRE study plan for the 11 systems worth studying: one system per week, each ending in a teach-back artifact and a metacognition gate. Dec 21, 2026 – Mar 7, 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#191713;--paper:#faf6ee;--card:#fffdf8;--line:#e5dcc9;--accent:#e85d1f;--accent2:#14655a;--accent3:#274690;--muted:#6f675a;--dark:#171512;--dark2:#221e19}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"Noto Sans KR",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+h1,h2,h3,.serif{font-family:"Gowun Batang",serif}
+a{color:var(--accent3);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;padding-top:12px;padding-bottom:12px;overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Gowun Batang",serif;font-size:17px}
+nav a{color:var(--muted);font-size:13.5px;font-weight:500}nav a:hover{color:var(--accent);text-decoration:none}
+header{background:var(--dark);color:#f3ecdd;padding:72px 0 60px}
+.kicker{color:var(--accent);font-weight:900;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+header h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:14px 0 18px;font-weight:700}
+header h1 em{color:var(--accent);font-style:normal}
+.lede{font-size:clamp(16px,2.4vw,20px);color:#d8cfba;max-width:780px}
+.meta{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid #4a4234;border-radius:999px;padding:6px 14px;font-size:13px;color:#cfc4ab}
+.chip a{color:#f0b48c}
+.verdict{margin-top:34px;background:var(--dark2);border-left:5px solid var(--accent);border-radius:0 14px 14px 0;padding:20px 24px;max-width:840px}
+.verdict p{color:#d8cfba}.verdict b{color:#fff}
+section{padding:56px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-num{font-family:"JetBrains Mono",monospace;color:var(--accent);font-weight:700;font-size:15px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.3}
+.sub{color:var(--muted);max-width:800px;margin-bottom:26px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p,.card li{font-size:14.5px;color:#3d382f}
+.card ul{padding-left:18px}
+.sys{margin-bottom:16px}
+.sys-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.sys-head h3{margin:0;font-size:23px}
+.sys-num{flex:0 0 38px;height:38px;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace}
+.sys h4{margin:0 0 6px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent3)}
+.sys li{margin-bottom:5px}
+.week-meta{font-size:13.5px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.lens-tag{font-weight:900}
+.gate{margin-top:10px;background:#e9edf7;border:1px solid #c3cde8;border-radius:12px;padding:12px 16px}
+.drill{margin-top:10px;background:#e7f2ef;border:1px solid #bcd9d2;border-radius:12px;padding:12px 16px}
+.src{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.callout{background:#fdf0e6;border:1px solid #f3cfae;border-radius:16px;padding:20px 24px;margin:20px 0}
+.callout p{font-size:14.5px;color:#3d382f}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:14.5px}
+.check input{width:19px;height:19px;margin-top:2px;accent-color:var(--accent2);flex:0 0 auto}
+.check.done span{color:var(--muted);text-decoration:line-through}
+.progress{height:12px;background:#eee4d0;border-radius:7px;overflow:hidden;margin:14px 0 20px}
+.progress i{display:block;height:100%;width:0;background:var(--accent2);transition:width .3s}
+footer{background:var(--dark);color:#cfc4ab;margin-top:70px;padding:46px 0 56px;font-size:14px}
+footer h3{color:#fff;margin-bottom:14px;font-size:20px}
+footer a{color:#f0b48c}
+.lang-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card);flex:0 0 auto}
+.lang-toggle button{font-family:inherit;font-size:13px;font-weight:700;border:none;background:transparent;color:var(--muted);padding:4px 12px;border-radius:999px;cursor:pointer}
+.lang-toggle button:hover{color:var(--accent)}
+.lang-toggle button.active{background:var(--accent);color:#fff}
+.lang-toggle .lang-sep{color:var(--line);font-size:12px}
+@media(max-width:640px){.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<b><span data-i18n="k1">SRE Metacognition</span></b>
+<a href="index.html"><span data-i18n="k2">11 Systems Guide</span></a>
+<a href="#rhythm"><span data-i18n="k3">Weekly Rhythm</span></a>
+<a href="#weeks"><span data-i18n="k4">11 Weeks</span></a>
+<span class="lang-toggle" role="group" aria-label="Language"><button type="button" data-lang-btn="ko" aria-pressed="false">한국어</button><span class="lang-sep">|</span><button type="button" data-lang-btn="en" class="active" aria-pressed="true">English</button></span>
+</div></nav>
+<header><div class="wrap">
+<div class="kicker"><span data-i18n="k5">SRE Perspective · Study Plan</span></div>
+<h1><span data-i18n="k6">11-Week Study Plan<br>One System a Week, <em>Proven</em> by an Artifact</span></h1>
+<p class="lede"><span data-i18n="k7">Eleven weeks, eleven systems, one rule: a week ends with a teach-back artifact — a document, a design, a set of numbers — not with the feeling of having read something. Reading is the input; the artifact is the evidence.</span></p>
+<div class="meta">
+<span class="chip"><span data-i18n="k8">Mon Dec 21, 2026 – Sun Mar 7, 2027</span></span>
+<span class="chip"><span data-i18n="k9">~3–4 hours per week</span></span>
+<span class="chip"><span data-i18n="k10">Companion to the</span> <a href="index.html"><span data-i18n="k11">11 Systems guide</span></a></span>
+</div>
+<div class="verdict"><p><span data-i18n="k12"><b>The rule.</b> A week is done only when the artifact exists <b>and</b> the gate questions can be answered without notes. If the gate fails, repeat the gate — not the reading. Re-reading feels like progress; re-answering is progress.</span></p></div>
+</div></header>
+
+<section id="rhythm"><div class="wrap">
+<div class="sec-head"><span class="sec-num">01</span><h2><span data-i18n="k14">The Weekly Rhythm</span></h2></div>
+<p class="sub"><span data-i18n="k15">Same shape every week, so the only decision is when, not what. Three sessions, one artifact, one gate.</span></p>
+<div class="grid g3">
+<div class="card"><h3><span data-i18n="k16">Mon · Read the primary source (60–90 min)</span></h3><p><span data-i18n="k17">Read the original — the paper, the postmortem, the book chapter — not a summary of it. Mark every claim you could not defend in a design review; those marks are your real syllabus.</span></p></div>
+<div class="card"><h3><span data-i18n="k18">Wed · Drill / build (90 min)</span></h3><p><span data-i18n="k19">Do the week's drill against a system you know. The drill is sized to finish in one sitting; an unfinished drill is information about scope, not about you.</span></p></div>
+<div class="card"><h3><span data-i18n="k20">Fri · Teach-back + gate (45 min)</span></h3><p><span data-i18n="k21">Write the teach-back as if for a peer: the core idea, one tradeoff, one failure mode, in your own words. Then close the notes and answer the two gate questions out loud. Pass, and check the week off below.</span></p></div>
+</div>
+<div class="callout"><p><span data-i18n="k22"><b>Total: ~3–4 hours per week.</b> If a week collapses, protect the Friday teach-back and shrink the reading — never the other way around. The artifact is the point; the reading is replaceable, the evidence is not.</span></p></div>
+<div class="callout"><p><span data-i18n="k13"><b>Holiday pacing.</b> Weeks 1–2 (Dec 21 – Jan 3) fall in the holiday period and are deliberately lighter: reading plus estimation and writing drills, no heavy builds. The plan assumes life happens; it does not assume a free December.</span></p></div>
+</div></section>
+
+<section id="weeks"><div class="wrap">
+<div class="sec-head"><span class="sec-num">02</span><h2><span data-i18n="k23">The Eleven Weeks</span></h2></div>
+<p class="sub"><span data-i18n="k24">Order is pedagogical, not the list's order: numbers first, then reliability economics, then failure, then design, then data at scale, then simplicity and cost — ending with a capstone that forces all eleven into one page of operating principles. Check a week only when its artifact exists and its gate is passed; progress is saved in this browser.</span></p>
+<div class="progress"><i id="prog-bar"></i></div>
+<p id="prog-label" style="font-weight:700;margin-bottom:20px"></p>
+<article class="card sys" id="week-1" style="border-top:5px solid #14655a">
+  <div class="sys-head"><span class="sys-num" style="background:#14655a">1</span><h3><span data-i18n="k41">Jeff Dean — Latency Numbers</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 1 · <span data-i18n="k40">Mon Dec 21 – Sun Dec 27, 2026</span> · <span class="lens-tag" style="color:#14655a"><span data-i18n="k37">Lens 2 · Scale & Data</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k42">Build estimation intuition before anything else; every later week spends it.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://brenocon.com/dean_perf.html" target="_blank" rel="noopener"><span data-i18n="k43">Latency numbers every engineer should know</span></a> · <a href="index.html#sys-11"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k44">Write a hop-by-hop latency budget for a checkout flow (cache, DB, payment call, cross-region hop) from memory, then compare against the table and explain every miss over 2×. Light holiday week: numbers and writing only.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k45">A request fans out to 20 backends, each p99 = 100 ms. Roughly what fraction of requests see a slow backend, and what does that do to your p99?</span></li><li><span data-i18n="k46">Which hop dominates a typical checkout p99 — and is that from measurement or from vibes?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="1"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-2" style="border-top:5px solid #e85d1f">
+  <div class="sys-head"><span class="sys-num" style="background:#e85d1f">2</span><h3><span data-i18n="k48">Google — The SRE Books</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 2 · <span data-i18n="k47">Mon Dec 28, 2026 – Sun Jan 3, 2027</span> · <span class="lens-tag" style="color:#e85d1f"><span data-i18n="k36">Lens 1 · Failure & Recovery</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k49">Reliability as a budget: SLI, SLO, error budget, toil.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://sre.google/books/" target="_blank" rel="noopener"><span data-i18n="k50">Google SRE books (free online) — SLO and toil chapters</span></a> · <a href="index.html#sys-2"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k51">Write an SLI/SLO pair plus an error-budget policy for a service you know: the measurement, the 30-day target, the budget in minutes/requests, and exactly what stops when it is spent. Light holiday week: writing only.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k52">Defend 99.9% vs 99.99% for that service: what does the extra nine cost in people, architecture, and release speed?</span></li><li><span data-i18n="k53">When the budget is exhausted, what actually changes — and who has the authority to enforce it?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="2"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-3" style="border-top:5px solid #e85d1f">
+  <div class="sys-head"><span class="sys-num" style="background:#e85d1f">3</span><h3><span data-i18n="k55">Cloudflare — Incident Postmortems</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 3 · <span data-i18n="k54">Mon Jan 4 – Sun Jan 10, 2027</span> · <span class="lens-tag" style="color:#e85d1f"><span data-i18n="k36">Lens 1 · Failure & Recovery</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k56">How ordinary config changes become global incidents.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://blog.cloudflare.com/tag/post-mortem/" target="_blank" rel="noopener"><span data-i18n="k57">Cloudflare postmortem archive — start with Nov 18, 2025</span></a> · <a href="index.html#sys-4"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k58">Write a blameless postmortem template (timeline, contributing factors, blast radius, action items with owners), then run the Nov 18, 2025 incident through it: reconstruct the timeline and mark where propagation could have been stopped.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k59">In that incident, name the blast-radius control that was missing — staged rollout, config validation, or a working kill switch — and argue why that one mattered most.</span></li><li><span data-i18n="k60">What is the largest blast radius of a single config push in a system you know, and is propagation staged or all-at-once?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="3"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-4" style="border-top:5px solid #e85d1f">
+  <div class="sys-head"><span class="sys-num" style="background:#e85d1f">4</span><h3><span data-i18n="k62">Netflix — Chaos Engineering</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 4 · <span data-i18n="k61">Mon Jan 11 – Sun Jan 17, 2027</span> · <span class="lens-tag" style="color:#e85d1f"><span data-i18n="k36">Lens 1 · Failure & Recovery</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k63">Resilience as a hypothesis you test, not a property you claim.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://arxiv.org/pdf/1702.05843" target="_blank" rel="noopener"><span data-i18n="k64">Netflix chaos engineering paper (arXiv)</span></a> · <a href="index.html#sys-1"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k65">Design one game-day experiment on paper: steady-state hypothesis as a measurable SLI, the fault to inject, blast radius, abort criteria in numbers, and the rollback. Running it in staging is a bonus, not the requirement.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k66">State your steady state as a measurable SLI with a threshold — out loud, without notes.</span></li><li><span data-i18n="k67">Which failure have you never actually exercised — AZ loss, dependency latency, bad deploy — and why do you believe you survive it?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="4"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-5" style="border-top:5px solid #274690">
+  <div class="sys-head"><span class="sys-num" style="background:#274690">5</span><h3><span data-i18n="k69">Stripe — API Design</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 5 · <span data-i18n="k68">Mon Jan 18 – Sun Jan 24, 2027</span> · <span class="lens-tag" style="color:#274690"><span data-i18n="k38">Lens 3 · Design Choices</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k70">The API contract as an operations surface: retries, versioning, errors.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://docs.stripe.com/api" target="_blank" rel="noopener"><span data-i18n="k71">Stripe API reference — idempotency, versioning, errors</span></a> · <a href="index.html#sys-3"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k72">Design a payments-like API contract: idempotency keys (storage, TTL, conflict response), a versioning policy, and an error taxonomy that tells callers retry / fix / give up in machine-readable form.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k73">A client times out after your server committed, then retries. Walk the exact sequence: what breaks, and where does the idempotency key save you?</span></li><li><span data-i18n="k74">Can you change a response field tomorrow without breaking the oldest client still in production? How do you know who that client is?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="5"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-6" style="border-top:5px solid #274690">
+  <div class="sys-head"><span class="sys-num" style="background:#274690">6</span><h3><span data-i18n="k76">Shopify — The Modular Monolith</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 6 · <span data-i18n="k75">Mon Jan 25 – Sun Jan 31, 2027</span> · <span class="lens-tag" style="color:#274690"><span data-i18n="k38">Lens 3 · Design Choices</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k77">Boundaries without distribution: one deployable, enforced modules.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://shopify.engineering/shopify-monolith" target="_blank" rel="noopener"><span data-i18n="k78">Shopify engineering — the modular monolith</span></a> · <a href="index.html#sys-7"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k79">Draw module boundaries and dependency rules for a sample system you know: boxes, allowed dependencies, what tooling enforces them, and the per-deploy blast radius with its shrink mechanism (canary, cells, flags).</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k80">When is splitting a module into a service actually justified? Name the evidence you would demand, not the feeling.</span></li><li><span data-i18n="k81">Are your boundaries enforced by tooling or by convention — and what was the last boundary violation you saw?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="6"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-7" style="border-top:5px solid #14655a">
+  <div class="sys-head"><span class="sys-num" style="background:#14655a">7</span><h3><span data-i18n="k83">Discord — Database Migrations</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 7 · <span data-i18n="k82">Mon Feb 1 – Sun Feb 7, 2027</span> · <span class="lens-tag" style="color:#14655a"><span data-i18n="k37">Lens 2 · Scale & Data</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k84">Moving a trillion-message store live: Cassandra to ScyllaDB.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://discord.com/blog/how-discord-stores-trillions-of-messages" target="_blank" rel="noopener"><span data-i18n="k85">Discord engineering — storing trillions of messages</span></a> · <a href="index.html#sys-5"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k86">Write a live migration plan for a store you know: dual-write, backfill, validation queries, gradual traffic shift, and the rollback trigger — in order, with the metric that proves each phase is safe to proceed.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k87">Where does data loss hide in that plan — which window, which race — and what detects it?</span></li><li><span data-i18n="k88">Which metric would prove your database, not your access pattern, is the bottleneck?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="7"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-8" style="border-top:5px solid #14655a">
+  <div class="sys-head"><span class="sys-num" style="background:#14655a">8</span><h3><span data-i18n="k90">Figma — Scaling Postgres</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 8 · <span data-i18n="k89">Mon Feb 8 – Sun Feb 14, 2027</span> · <span class="lens-tag" style="color:#14655a"><span data-i18n="k37">Lens 2 · Scale & Data</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k91">Sequencing scale: squeeze one primary, then shard — in that order.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://www.figma.com/blog/how-figma-scaled-to-multiple-databases/" target="_blank" rel="noopener"><span data-i18n="k92">Figma engineering — scaling to multiple databases</span></a> · <a href="index.html#sys-6"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k93">Shard-key choice analysis for a multi-tenant app: two candidate keys, query patterns each one breaks, hot-partition worst case, and the ceiling (CPU, IOPS, connections, WAL) you would hit first on one primary.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k94">Describe the hot-partition failure mode for your chosen key: who is the hot tenant, and what does everyone else experience?</span></li><li><span data-i18n="k95">Which of your top queries scatter-gather under sharding — have you actually listed them?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="8"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-9" style="border-top:5px solid #14655a">
+  <div class="sys-head"><span class="sys-num" style="background:#14655a">9</span><h3><span data-i18n="k97">WhatsApp — Huge Scale, Tiny Team</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 9 · <span data-i18n="k96">Mon Feb 15 – Sun Feb 21, 2027</span> · <span class="lens-tag" style="color:#14655a"><span data-i18n="k37">Lens 2 · Scale & Data</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k98">Simplicity as a reliability strategy; team size as an architecture constraint.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://www.caselearn.in/case/whatsapp-100-billion-messages-a-day-with-50-engineers/" target="_blank" rel="noopener"><span data-i18n="k99">WhatsApp case study — scale with ~50 engineers</span></a> · <a href="index.html#sys-8"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k100">Run a 'delete a component' review on a familiar architecture: inventory every production component, score pages-per-quarter against value delivered, and write the case for deleting or consolidating one.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k101">What complexity in your stack is actually paying rent — and what is just inherited fashion?</span></li><li><span data-i18n="k102">If your team were half its size, what goes first — and why is it still here?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="9"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-10" style="border-top:5px solid #274690">
+  <div class="sys-head"><span class="sys-num" style="background:#274690">10</span><h3><span data-i18n="k104">Zerodha — The Boring Tech Stack</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 10 · <span data-i18n="k103">Mon Feb 22 – Sun Feb 28, 2027</span> · <span class="lens-tag" style="color:#274690"><span data-i18n="k38">Lens 3 · Design Choices</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k105">Boring technology and ownership economics: run what you can read and patch.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://zerodha.tech/blog/hello-world/" target="_blank" rel="noopener"><span data-i18n="k106">Zerodha tech blog — the boring stack</span></a> · <a href="index.html#sys-9"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k107">Write a boring-vs-novel decision memo for one component: managed vs self-hosted total cost of ownership — hardware, upgrades, backups, on-call hours, lock-in, incident opacity — and the skill gap you would have to close.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k108">Where are your innovation tokens spent right now — can you name them, or are they spent by default?</span></li><li><span data-i18n="k109">Which managed service do you rent because you lack the skill, honestly — and is renting it the right call anyway?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="10"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+<article class="card sys" id="week-11" style="border-top:5px solid #7a4a8c">
+  <div class="sys-head"><span class="sys-num" style="background:#7a4a8c">11</span><h3><span data-i18n="k111">37signals — Leaving the Cloud + Capstone</span></h3></div>
+  <p class="week-meta"><span data-i18n="k31">Week</span> 11 · <span data-i18n="k110">Mon Mar 1 – Sun Mar 7, 2027</span> · <span class="lens-tag" style="color:#7a4a8c"><span data-i18n="k39">Lens 4 · Cost & Ownership</span></span></p>
+  <p class="core"><b><span data-i18n="k25">Goal</span>.</b> <span data-i18n="k112">Cloud-exit economics and its limits — then synthesize all eleven.</span></p>
+  <p class="src"><b><span data-i18n="k26">Read</span>:</b> <a href="https://basecamp.com/cloud-exit" target="_blank" rel="noopener"><span data-i18n="k113">37signals — the cloud exit</span></a> · <a href="index.html#sys-10"><span data-i18n="k29">Guide card</span> →</a></p>
+  <p class="drill"><b><span data-i18n="k27">Drill / artifact</span>.</b> <span data-i18n="k114">Capstone, two parts: (1) a cloud-vs-own cost model for a workload you know, assumptions stated (utilization, egress, refresh, staff); (2) a one-page synthesis, 'my reliability operating principles,' citing all eleven systems — one principle each, in your own words.</span></p>
+  <div class="gate"><h4><span data-i18n="k28">Metacognition gate — answer without notes</span></h4>
+  <ul><li><span data-i18n="k115">Which of the eleven lessons are context-bound and which transfer to your next system? Sort them and defend the sort.</span></li><li><span data-i18n="k116">What is your steady-state utilization, and how much of a typical cloud bill is elasticity you never use?</span></li></ul></div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" data-week="11"><span><span data-i18n="k30">Artifact done + gate passed</span></span></label>
+</article>
+</div></section>
+
+<footer><div class="wrap">
+<h3><span data-i18n="k32">Sources & Companion</span></h3>
+<p><span data-i18n="k33">Back to the</span> <a href="index.html"><span data-i18n="k34">11 Systems Worth Studying — SRE Metacognition Guide</span></a></p>
+<p style="margin-top:14px"><span data-i18n="k35">System list from Yoshik Karnawat's LinkedIn post “11 systems worth studying”; each week links its primary source (Netflix chaos paper, Google SRE books, Stripe API docs, Cloudflare postmortems, Discord/Figma/Shopify engineering blogs, WhatsApp case study, Zerodha tech blog, 37signals cloud exit, Jeff Dean latency numbers). Case-study figures are context-bound; verify against the primary sources before quoting.</span></p>
+</div></footer>
+
+<script>
+const I18N = {"k1": {"en": "SRE Metacognition", "ko": "SRE 메타인지"}, "k2": {"en": "11 Systems Guide", "ko": "11개 시스템 가이드"}, "k3": {"en": "Weekly Rhythm", "ko": "주간 리듬"}, "k4": {"en": "11 Weeks", "ko": "11주"}, "k5": {"en": "SRE Perspective · Study Plan", "ko": "SRE 관점 · 스터디 플랜"}, "k6": {"en": "11-Week Study Plan<br>One System a Week, <em>Proven</em> by an Artifact", "ko": "11주 스터디 플랜<br>주 1개 시스템, <em>산출물</em>로 증명"}, "k7": {"en": "Eleven weeks, eleven systems, one rule: a week ends with a teach-back artifact — a document, a design, a set of numbers — not with the feeling of having read something. Reading is the input; the artifact is the evidence.", "ko": "11주, 11개 시스템, 규칙은 하나다. 한 주는 읽었다는 느낌이 아니라 가르쳐 설명하는 산출물 — 문서, 설계, 숫자 — 로 끝난다. 읽기는 입력이고, 산출물이 증거다."}, "k8": {"en": "Mon Dec 21, 2026 – Sun Mar 7, 2027", "ko": "2026년 12월 21일(월) – 2027년 3월 7일(일)"}, "k9": {"en": "~3–4 hours per week", "ko": "주 약 3–4시간"}, "k10": {"en": "Companion to the", "ko": "짝 문서:"}, "k11": {"en": "11 Systems guide", "ko": "11개 시스템 가이드"}, "k12": {"en": "<b>The rule.</b> A week is done only when the artifact exists <b>and</b> the gate questions can be answered without notes. If the gate fails, repeat the gate — not the reading. Re-reading feels like progress; re-answering is progress.", "ko": "<b>규칙.</b> 한 주는 산출물이 존재하고 <b>동시에</b> 게이트 질문에 노트 없이 답할 수 있을 때만 끝난다. 게이트에서 막히면 읽기를 반복하지 말고 게이트를 반복하라. 다시 읽는 것은 진전처럼 느껴질 뿐이고, 다시 답하는 것이 진전이다."}, "k13": {"en": "<b>Holiday pacing.</b> Weeks 1–2 (Dec 21 – Jan 3) fall in the holiday period and are deliberately lighter: reading plus estimation and writing drills, no heavy builds. The plan assumes life happens; it does not assume a free December.", "ko": "<b>연휴 페이스.</b> 1–2주차(12월 21일 – 1월 3일)는 연휴 기간이라 의도적으로 가볍게 잡았다. 읽기와 추정·글쓰기 드릴만, 무거운 구축은 없다. 이 플랜은 삶이 끼어드는 것을 전제하지, 한가한 12월을 전제하지 않는다."}, "k14": {"en": "The Weekly Rhythm", "ko": "주간 리듬"}, "k15": {"en": "Same shape every week, so the only decision is when, not what. Three sessions, one artifact, one gate.", "ko": "매주 같은 모양이라 결정할 것은 '무엇을'이 아니라 '언제'뿐이다. 세 번의 세션, 산출물 하나, 게이트 하나."}, "k16": {"en": "Mon · Read the primary source (60–90 min)", "ko": "월 · 1차 출처 읽기 (60–90분)"}, "k17": {"en": "Read the original — the paper, the postmortem, the book chapter — not a summary of it. Mark every claim you could not defend in a design review; those marks are your real syllabus.", "ko": "요약본이 아니라 원본 — 논문, 포스트모템, 책의 챕터 — 을 읽어라. 설계 리뷰에서 방어할 수 없는 주장마다 표시하라. 그 표시가 진짜 커리큘럼이다."}, "k18": {"en": "Wed · Drill / build (90 min)", "ko": "수 · 드릴 / 구축 (90분)"}, "k19": {"en": "Do the week's drill against a system you know. The drill is sized to finish in one sitting; an unfinished drill is information about scope, not about you.", "ko": "그 주의 드릴을 아는 시스템에 대고 수행하라. 드릴은 한 번에 끝낼 크기로 잡았다. 끝나지 않은 드릴은 당신에 대한 정보가 아니라 범위에 대한 정보다."}, "k20": {"en": "Fri · Teach-back + gate (45 min)", "ko": "금 · 가르쳐 설명하기 + 게이트 (45분)"}, "k21": {"en": "Write the teach-back as if for a peer: the core idea, one tradeoff, one failure mode, in your own words. Then close the notes and answer the two gate questions out loud. Pass, and check the week off below.", "ko": "동료에게 설명하듯 써라. 핵심 아이디어, 트레이드오프 하나, 실패 모드 하나를 자기 말로. 그다음 노트를 덮고 게이트 질문 두 개에 소리 내어 답하라. 통과하면 아래에서 그 주를 체크하라."}, "k22": {"en": "<b>Total: ~3–4 hours per week.</b> If a week collapses, protect the Friday teach-back and shrink the reading — never the other way around. The artifact is the point; the reading is replaceable, the evidence is not.", "ko": "<b>합계: 주 약 3–4시간.</b> 한 주가 무너지면 금요일 가르쳐 설명하기를 지키고 읽기를 줄여라. 반대는 절대 안 된다. 산출물이 본질이고, 읽기는 대체 가능하지만 증거는 대체 불가능하다."}, "k23": {"en": "The Eleven Weeks", "ko": "11주 일정"}, "k24": {"en": "Order is pedagogical, not the list's order: numbers first, then reliability economics, then failure, then design, then data at scale, then simplicity and cost — ending with a capstone that forces all eleven into one page of operating principles. Check a week only when its artifact exists and its gate is passed; progress is saved in this browser.", "ko": "순서는 목록 순서가 아니라 학습 순서다. 숫자부터, 그다음 신뢰성 경제학, 장애, 설계, 규모 있는 데이터, 단순함과 비용 — 마지막은 11개를 운영 원칙 한 페이지로 강제하는 캡스톤이다. 산출물이 있고 게이트를 통과했을 때만 체크하라. 진행 상태는 이 브라우저에 저장된다."}, "k25": {"en": "Goal", "ko": "목표"}, "k26": {"en": "Read", "ko": "읽기"}, "k27": {"en": "Drill / artifact", "ko": "드릴 / 산출물"}, "k28": {"en": "Metacognition gate — answer without notes", "ko": "메타인지 게이트 — 노트 없이 답하기"}, "k29": {"en": "Guide card", "ko": "가이드 카드"}, "k30": {"en": "Artifact done + gate passed", "ko": "산출물 완료 + 게이트 통과"}, "k31": {"en": "Week", "ko": "주차"}, "k32": {"en": "Sources & Companion", "ko": "출처와 짝 문서"}, "k33": {"en": "Back to the", "ko": "돌아가기:"}, "k34": {"en": "11 Systems Worth Studying — SRE Metacognition Guide", "ko": "공부할 가치가 있는 11개 시스템 — SRE 메타인지 가이드"}, "k35": {"en": "System list from Yoshik Karnawat's LinkedIn post “11 systems worth studying”; each week links its primary source (Netflix chaos paper, Google SRE books, Stripe API docs, Cloudflare postmortems, Discord/Figma/Shopify engineering blogs, WhatsApp case study, Zerodha tech blog, 37signals cloud exit, Jeff Dean latency numbers). Case-study figures are context-bound; verify against the primary sources before quoting.", "ko": "시스템 목록은 Yoshik Karnawat의 LinkedIn 글 “11 systems worth studying”에서 가져왔고, 각 주차는 1차 출처(Netflix 카오스 논문, Google SRE 북, Stripe API 문서, Cloudflare 포스트모템, Discord/Figma/Shopify 엔지니어링 블로그, WhatsApp 케이스 스터디, Zerodha 테크 블로그, 37signals 클라우드 이탈, Jeff Dean 레이턴시 숫자)로 링크한다. 케이스 스터디 수치는 맥락 의존적이다. 인용 전에 1차 출처로 검증하라."}, "k36": {"en": "Lens 1 · Failure & Recovery", "ko": "렌즈 1 · 장애와 복구"}, "k37": {"en": "Lens 2 · Scale & Data", "ko": "렌즈 2 · 규모와 데이터"}, "k38": {"en": "Lens 3 · Design Choices", "ko": "렌즈 3 · 설계 선택"}, "k39": {"en": "Lens 4 · Cost & Ownership", "ko": "렌즈 4 · 비용과 소유권"}, "k40": {"en": "Mon Dec 21 – Sun Dec 27, 2026", "ko": "2026년 12월 21일(월) – 12월 27일(일)"}, "k41": {"en": "Jeff Dean — Latency Numbers", "ko": "Jeff Dean — 레이턴시 숫자"}, "k42": {"en": "Build estimation intuition before anything else; every later week spends it.", "ko": "다른 무엇보다 먼저 추정 감각을 만들어라. 이후 모든 주가 그것을 쓴다."}, "k43": {"en": "Latency numbers every engineer should know", "ko": "모든 엔지니어가 알아야 할 레이턴시 숫자"}, "k44": {"en": "Write a hop-by-hop latency budget for a checkout flow (cache, DB, payment call, cross-region hop) from memory, then compare against the table and explain every miss over 2×. Light holiday week: numbers and writing only.", "ko": "결제 흐름의 홉별 레이턴시 예산(캐시, DB, 결제 호출, 리전 간 홉)을 기억으로 쓰고, 표와 비교해 2배 이상 빗나간 항목을 전부 설명하라. 가벼운 연휴 주: 숫자와 글쓰기만."}, "k45": {"en": "A request fans out to 20 backends, each p99 = 100 ms. Roughly what fraction of requests see a slow backend, and what does that do to your p99?", "ko": "요청이 백엔드 20개로 팬아웃되고 각각 p99 = 100ms다. 느린 백엔드를 만나는 요청 비율은 대략 얼마이며, 당신의 p99에 어떤 일이 일어나는가?"}, "k46": {"en": "Which hop dominates a typical checkout p99 — and is that from measurement or from vibes?", "ko": "전형적인 결제 p99를 지배하는 홉은 무엇인가 — 그리고 그것은 측정에서 온 답인가, 감에서 온 답인가?"}, "k47": {"en": "Mon Dec 28, 2026 – Sun Jan 3, 2027", "ko": "2026년 12월 28일(월) – 2027년 1월 3일(일)"}, "k48": {"en": "Google — The SRE Books", "ko": "Google — SRE 북"}, "k49": {"en": "Reliability as a budget: SLI, SLO, error budget, toil.", "ko": "예산으로서의 신뢰성: SLI, SLO, 에러 버짓, 토일."}, "k50": {"en": "Google SRE books (free online) — SLO and toil chapters", "ko": "Google SRE 북 (무료 공개) — SLO와 토일 챕터"}, "k51": {"en": "Write an SLI/SLO pair plus an error-budget policy for a service you know: the measurement, the 30-day target, the budget in minutes/requests, and exactly what stops when it is spent. Light holiday week: writing only.", "ko": "아는 서비스에 대해 SLI/SLO 쌍과 에러 버짓 정책을 써라. 측정 방식, 30일 목표, 분/요청 단위 예산, 그리고 예산을 다 썼을 때 정확히 무엇이 멈추는지. 가벼운 연휴 주: 글쓰기만."}, "k52": {"en": "Defend 99.9% vs 99.99% for that service: what does the extra nine cost in people, architecture, and release speed?", "ko": "그 서비스에 대해 99.9%와 99.99%를 방어해 보라. 9 하나를 더 얻는 데 사람, 아키텍처, 릴리스 속도에서 얼마가 드는가?"}, "k53": {"en": "When the budget is exhausted, what actually changes — and who has the authority to enforce it?", "ko": "예산이 소진되면 실제로 무엇이 바뀌는가 — 그리고 그것을 강제할 권한은 누구에게 있는가?"}, "k54": {"en": "Mon Jan 4 – Sun Jan 10, 2027", "ko": "2027년 1월 4일(월) – 1월 10일(일)"}, "k55": {"en": "Cloudflare — Incident Postmortems", "ko": "Cloudflare — 장애 포스트모템"}, "k56": {"en": "How ordinary config changes become global incidents.", "ko": "평범한 설정 변경이 어떻게 전역 장애가 되는가."}, "k57": {"en": "Cloudflare postmortem archive — start with Nov 18, 2025", "ko": "Cloudflare 포스트모템 아카이브 — 2025년 11월 18일부터"}, "k58": {"en": "Write a blameless postmortem template (timeline, contributing factors, blast radius, action items with owners), then run the Nov 18, 2025 incident through it: reconstruct the timeline and mark where propagation could have been stopped.", "ko": "비난 없는 포스트모템 템플릿(타임라인, 기여 요인, 영향 범위, 담당자 있는 액션 아이템)을 쓰고, 2025년 11월 18일 장애를 그 틀에 넣어라. 타임라인을 재구성하고 전파를 멈출 수 있었던 지점을 표시하라."}, "k59": {"en": "In that incident, name the blast-radius control that was missing — staged rollout, config validation, or a working kill switch — and argue why that one mattered most.", "ko": "그 장애에서 빠져 있던 영향 범위 통제 — 단계적 롤아웃, 설정 검증, 작동하는 킬 스위치 — 를 지목하고, 왜 그것이 가장 중요했는지 논증하라."}, "k60": {"en": "What is the largest blast radius of a single config push in a system you know, and is propagation staged or all-at-once?", "ko": "아는 시스템에서 설정 푸시 한 번의 최대 영향 범위는 얼마이며, 전파는 단계적인가 한 번에 전부인가?"}, "k61": {"en": "Mon Jan 11 – Sun Jan 17, 2027", "ko": "2027년 1월 11일(월) – 1월 17일(일)"}, "k62": {"en": "Netflix — Chaos Engineering", "ko": "Netflix — 카오스 엔지니어링"}, "k63": {"en": "Resilience as a hypothesis you test, not a property you claim.", "ko": "주장하는 속성이 아니라 테스트하는 가설로서의 복원력."}, "k64": {"en": "Netflix chaos engineering paper (arXiv)", "ko": "Netflix 카오스 엔지니어링 논문 (arXiv)"}, "k65": {"en": "Design one game-day experiment on paper: steady-state hypothesis as a measurable SLI, the fault to inject, blast radius, abort criteria in numbers, and the rollback. Running it in staging is a bonus, not the requirement.", "ko": "게임데이 실험 하나를 종이에 설계하라. 측정 가능한 SLI로서의 정상 상태 가설, 주입할 장애, 영향 범위, 숫자로 된 중단 기준, 롤백. 스테이징에서 실제로 돌리는 것은 보너스이지 요구사항이 아니다."}, "k66": {"en": "State your steady state as a measurable SLI with a threshold — out loud, without notes.", "ko": "정상 상태를 임계값이 있는 측정 가능한 SLI로 말하라 — 소리 내어, 노트 없이."}, "k67": {"en": "Which failure have you never actually exercised — AZ loss, dependency latency, bad deploy — and why do you believe you survive it?", "ko": "실제로 한 번도 연습해 보지 않은 장애는 무엇인가 — AZ 손실, 의존성 지연, 잘못된 배포 — 그리고 왜 살아남는다고 믿는가?"}, "k68": {"en": "Mon Jan 18 – Sun Jan 24, 2027", "ko": "2027년 1월 18일(월) – 1월 24일(일)"}, "k69": {"en": "Stripe — API Design", "ko": "Stripe — API 설계"}, "k70": {"en": "The API contract as an operations surface: retries, versioning, errors.", "ko": "운영 표면으로서의 API 계약: 재시도, 버저닝, 에러."}, "k71": {"en": "Stripe API reference — idempotency, versioning, errors", "ko": "Stripe API 레퍼런스 — 멱등성, 버저닝, 에러"}, "k72": {"en": "Design a payments-like API contract: idempotency keys (storage, TTL, conflict response), a versioning policy, and an error taxonomy that tells callers retry / fix / give up in machine-readable form.", "ko": "결제형 API 계약을 설계하라. 멱등성 키(저장, TTL, 충돌 응답), 버저닝 정책, 그리고 호출자에게 재시도/수정/포기를 기계가 읽을 수 있게 알려주는 에러 분류."}, "k73": {"en": "A client times out after your server committed, then retries. Walk the exact sequence: what breaks, and where does the idempotency key save you?", "ko": "서버가 커밋한 뒤 클라이언트가 타임아웃 나고 재시도한다. 정확한 순서를 짚어라. 무엇이 깨지고, 멱등성 키가 어디서 구하는가?"}, "k74": {"en": "Can you change a response field tomorrow without breaking the oldest client still in production? How do you know who that client is?", "ko": "내일 응답 필드를 바꿔도 프로덕션에 남아 있는 가장 오래된 클라이언트가 깨지지 않는가? 그 클라이언트가 누구인지 어떻게 아는가?"}, "k75": {"en": "Mon Jan 25 – Sun Jan 31, 2027", "ko": "2027년 1월 25일(월) – 1월 31일(일)"}, "k76": {"en": "Shopify — The Modular Monolith", "ko": "Shopify — 모듈러 모놀리스"}, "k77": {"en": "Boundaries without distribution: one deployable, enforced modules.", "ko": "분산 없는 경계: 배포 단위는 하나, 모듈 경계는 강제."}, "k78": {"en": "Shopify engineering — the modular monolith", "ko": "Shopify 엔지니어링 — 모듈러 모놀리스"}, "k79": {"en": "Draw module boundaries and dependency rules for a sample system you know: boxes, allowed dependencies, what tooling enforces them, and the per-deploy blast radius with its shrink mechanism (canary, cells, flags).", "ko": "아는 샘플 시스템의 모듈 경계와 의존성 규칙을 그려라. 박스, 허용된 의존성, 그것을 강제하는 도구, 그리고 배포당 영향 범위와 그것을 줄이는 장치(카나리, 셀, 플래그)."}, "k80": {"en": "When is splitting a module into a service actually justified? Name the evidence you would demand, not the feeling.", "ko": "모듈을 서비스로 분리하는 것이 실제로 정당화되는 때는 언제인가? 느낌이 아니라 요구할 증거를 말하라."}, "k81": {"en": "Are your boundaries enforced by tooling or by convention — and what was the last boundary violation you saw?", "ko": "당신의 경계는 도구로 강제되는가, 관례로 유지되는가 — 그리고 마지막으로 본 경계 위반은 무엇이었나?"}, "k82": {"en": "Mon Feb 1 – Sun Feb 7, 2027", "ko": "2027년 2월 1일(월) – 2월 7일(일)"}, "k83": {"en": "Discord — Database Migrations", "ko": "Discord — 데이터베이스 마이그레이션"}, "k84": {"en": "Moving a trillion-message store live: Cassandra to ScyllaDB.", "ko": "조 단위 메시지 저장소를 무중단으로 옮기기: Cassandra에서 ScyllaDB로."}, "k85": {"en": "Discord engineering — storing trillions of messages", "ko": "Discord 엔지니어링 — 조 단위 메시지 저장"}, "k86": {"en": "Write a live migration plan for a store you know: dual-write, backfill, validation queries, gradual traffic shift, and the rollback trigger — in order, with the metric that proves each phase is safe to proceed.", "ko": "아는 저장소의 무중단 마이그레이션 계획을 써라. 이중 쓰기, 백필, 검증 쿼리, 점진적 트래픽 이동, 롤백 트리거 — 순서대로, 각 단계를 진행해도 안전함을 증명하는 지표와 함께."}, "k87": {"en": "Where does data loss hide in that plan — which window, which race — and what detects it?", "ko": "그 계획에서 데이터 손실은 어디에 숨는가 — 어느 구간, 어느 경합 — 그리고 무엇이 그것을 탐지하는가?"}, "k88": {"en": "Which metric would prove your database, not your access pattern, is the bottleneck?", "ko": "데이터베이스 자체가 병목이지 접근 패턴이 아님을 증명하는 지표는 무엇인가?"}, "k89": {"en": "Mon Feb 8 – Sun Feb 14, 2027", "ko": "2027년 2월 8일(월) – 2월 14일(일)"}, "k90": {"en": "Figma — Scaling Postgres", "ko": "Figma — Postgres 확장"}, "k91": {"en": "Sequencing scale: squeeze one primary, then shard — in that order.", "ko": "확장의 순서: 프라이머리 하나를 쥐어짜고, 그다음 샤딩 — 그 순서로."}, "k92": {"en": "Figma engineering — scaling to multiple databases", "ko": "Figma 엔지니어링 — 다중 데이터베이스로 확장"}, "k93": {"en": "Shard-key choice analysis for a multi-tenant app: two candidate keys, query patterns each one breaks, hot-partition worst case, and the ceiling (CPU, IOPS, connections, WAL) you would hit first on one primary.", "ko": "멀티테넌트 앱의 샤드 키 선택 분석: 후보 키 두 개, 각각이 깨뜨리는 쿼리 패턴, 핫 파티션 최악의 경우, 그리고 프라이머리 하나에서 가장 먼저 닿을 천장(CPU, IOPS, 커넥션, WAL)."}, "k94": {"en": "Describe the hot-partition failure mode for your chosen key: who is the hot tenant, and what does everyone else experience?", "ko": "선택한 키의 핫 파티션 실패 모드를 설명하라. 뜨거운 테넌트는 누구이며, 나머지는 무엇을 겪는가?"}, "k95": {"en": "Which of your top queries scatter-gather under sharding — have you actually listed them?", "ko": "상위 쿼리 중 샤딩에서 스캐터-개더가 되는 것은 무엇인가 — 실제로 목록을 만들어 봤는가?"}, "k96": {"en": "Mon Feb 15 – Sun Feb 21, 2027", "ko": "2027년 2월 15일(월) – 2월 21일(일)"}, "k97": {"en": "WhatsApp — Huge Scale, Tiny Team", "ko": "WhatsApp — 거대한 규모, 작은 팀"}, "k98": {"en": "Simplicity as a reliability strategy; team size as an architecture constraint.", "ko": "신뢰성 전략으로서의 단순함; 아키텍처 제약으로서의 팀 규모."}, "k99": {"en": "WhatsApp case study — scale with ~50 engineers", "ko": "WhatsApp 케이스 스터디 — 약 50명의 엔지니어로 규모 달성"}, "k100": {"en": "Run a 'delete a component' review on a familiar architecture: inventory every production component, score pages-per-quarter against value delivered, and write the case for deleting or consolidating one.", "ko": "익숙한 아키텍처에 '컴포넌트 삭제' 리뷰를 수행하라. 프로덕션 컴포넌트를 전부 목록화하고, 분기당 페이지 수와 제공 가치를 대조해, 하나를 삭제하거나 통합할 근거를 써라."}, "k101": {"en": "What complexity in your stack is actually paying rent — and what is just inherited fashion?", "ko": "당신의 스택에서 실제로 월세를 내는 복잡함은 무엇이며, 무엇이 그저 물려받은 유행인가?"}, "k102": {"en": "If your team were half its size, what goes first — and why is it still here?", "ko": "팀이 절반이 되면 무엇이 먼저 사라지는가 — 그리고 왜 아직 여기 있는가?"}, "k103": {"en": "Mon Feb 22 – Sun Feb 28, 2027", "ko": "2027년 2월 22일(월) – 2월 28일(일)"}, "k104": {"en": "Zerodha — The Boring Tech Stack", "ko": "Zerodha — 지루한 기술 스택"}, "k105": {"en": "Boring technology and ownership economics: run what you can read and patch.", "ko": "지루한 기술과 소유 경제학: 읽고 패치할 수 있는 것을 운영하라."}, "k106": {"en": "Zerodha tech blog — the boring stack", "ko": "Zerodha 테크 블로그 — 지루한 스택"}, "k107": {"en": "Write a boring-vs-novel decision memo for one component: managed vs self-hosted total cost of ownership — hardware, upgrades, backups, on-call hours, lock-in, incident opacity — and the skill gap you would have to close.", "ko": "컴포넌트 하나에 대해 지루함 대 새로움 결정 메모를 써라. 관리형 대 자체 운영의 총소유비용 — 하드웨어, 업그레이드, 백업, 온콜 시간, 종속, 장애 불투명성 — 그리고 메워야 할 기술 격차."}, "k108": {"en": "Where are your innovation tokens spent right now — can you name them, or are they spent by default?", "ko": "지금 당신의 혁신 토큰은 어디에 쓰이고 있는가 — 이름을 댈 수 있는가, 아니면 기본값으로 쓰이고 있는가?"}, "k109": {"en": "Which managed service do you rent because you lack the skill, honestly — and is renting it the right call anyway?", "ko": "솔직히 기술이 없어서 빌리는 관리형 서비스는 무엇인가 — 그리고 그래도 빌리는 것이 옳은 결정인가?"}, "k110": {"en": "Mon Mar 1 – Sun Mar 7, 2027", "ko": "2027년 3월 1일(월) – 3월 7일(일)"}, "k111": {"en": "37signals — Leaving the Cloud + Capstone", "ko": "37signals — 클라우드 이탈 + 캡스톤"}, "k112": {"en": "Cloud-exit economics and its limits — then synthesize all eleven.", "ko": "클라우드 이탈의 경제학과 그 한계 — 그다음 11개를 종합하라."}, "k113": {"en": "37signals — the cloud exit", "ko": "37signals — 클라우드 이탈"}, "k114": {"en": "Capstone, two parts: (1) a cloud-vs-own cost model for a workload you know, assumptions stated (utilization, egress, refresh, staff); (2) a one-page synthesis, 'my reliability operating principles,' citing all eleven systems — one principle each, in your own words.", "ko": "캡스톤, 두 부분: (1) 아는 워크로드의 클라우드 대 자체 운영 비용 모델, 가정 명시(사용률, 이그레스, 교체 주기, 인력); (2) 한 페이지 종합, '나의 신뢰성 운영 원칙' — 11개 시스템을 모두 인용해 각각 원칙 하나로, 자기 말로."}, "k115": {"en": "Which of the eleven lessons are context-bound and which transfer to your next system? Sort them and defend the sort.", "ko": "11개 교훈 중 맥락에 묶인 것과 다음 시스템으로 전이되는 것은 무엇인가? 분류하고 그 분류를 방어하라."}, "k116": {"en": "What is your steady-state utilization, and how much of a typical cloud bill is elasticity you never use?", "ko": "당신의 정상 상태 사용률은 얼마이며, 전형적인 클라우드 청구서에서 쓰지 않는 탄력성이 차지하는 몫은 얼마인가?"}};
+let currentLang = 'en';
+const TITLES = {
+  en: '11-Week Study Plan — SRE Metacognition',
+  ko: '11주 스터디 플랜 — SRE 메타인지'
+};
+const DESCS = {
+  en: 'An 11-week SRE study plan for the 11 systems worth studying: one system per week, each ending in a teach-back artifact and a metacognition gate. Dec 21, 2026 – Mar 7, 2027.',
+  ko: '공부할 가치가 있는 11개 시스템을 위한 11주 SRE 스터디 플랜: 주 1개 시스템, 매주 가르쳐 설명하는 산출물과 메타인지 게이트로 마무리. 2026년 12월 21일 – 2027년 3월 7일.'
+};
+const PROG_KEY = 'sre-study-plan-progress';
+function loadProgress(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(PROG_KEY) || '[]');
+    document.querySelectorAll('.check input[data-week]').forEach(function(b){
+      b.checked = saved.indexOf(Number(b.getAttribute('data-week'))) !== -1;
+    });
+  }catch(e){}
+}
+function saveProgress(){
+  try{
+    const done = [...document.querySelectorAll('.check input[data-week]')]
+      .filter(function(b){ return b.checked; })
+      .map(function(b){ return Number(b.getAttribute('data-week')); });
+    localStorage.setItem(PROG_KEY, JSON.stringify(done));
+  }catch(e){}
+}
+function prog(){
+  const boxes=[...document.querySelectorAll('.check input[data-week]')];
+  const done=boxes.filter(b=>b.checked).length;
+  boxes.forEach(b=>b.closest('.check').classList.toggle('done',b.checked));
+  document.getElementById('prog-bar').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  document.getElementById('prog-label').textContent = currentLang==='en'
+    ? done+' / '+boxes.length+' weeks done — artifact exists, gate passed'+(done===boxes.length?' — eleven systems, eleven artifacts. Now operate one.':'')
+    : done+' / '+boxes.length+'주 완료 — 산출물 있음, 게이트 통과'+(done===boxes.length?' — 11개 시스템, 11개 산출물. 이제 하나를 운영하라.':'');
+}
+function setLang(lang,persist){
+  currentLang=(lang==='ko')?'ko':'en';
+  document.documentElement.lang=currentLang;
+  document.title=TITLES[currentLang];
+  const md=document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute('content',DESCS[currentLang]);
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    const entry=I18N[el.getAttribute('data-i18n')];
+    if(entry) el.innerHTML=entry[currentLang];
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+    const on=b.getAttribute('data-lang-btn')===currentLang;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  if(persist){
+    try{ localStorage.setItem('sre-metacognition-lang',currentLang); }catch(e){}
+    try{
+      const u=new URL(window.location.href);
+      u.searchParams.set('lang',currentLang);
+      history.replaceState(null,'',u);
+    }catch(e){}
+  }
+  prog();
+}
+document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+  b.addEventListener('click',function(){ setLang(b.getAttribute('data-lang-btn'),true); });
+});
+document.querySelectorAll('.check input[data-week]').forEach(function(b){
+  b.addEventListener('change',function(){ saveProgress(); prog(); });
+});
+loadProgress();
+(function initLang(){
+  let param=null;
+  try{ param=new URLSearchParams(window.location.search).get('lang'); }catch(e){}
+  if(param==='ko'||param==='en'){ setLang(param,false); }
+  else { setLang('en',false); }
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 공부할 가치가 있는 11개 시스템을 SRE 관점의 메타인지(내가 아는 것과 안다고 착각하는 것의 구분)로 정리한 스터디 가이드.
 
 - **Live:** https://jeonck.github.io/sre-metacognition-11-systems/
+- **11-week study plan:** https://jeonck.github.io/sre-metacognition-11-systems/study-plan.html — one system per week (Dec 21, 2026 – Mar 7, 2027), each week ending in a teach-back artifact and a metacognition gate, with progress saved in the browser
 - **Repo:** https://github.com/jeonck/sre-metacognition-11-systems
 - English default, 한국어/English toggle in the top nav (`?lang=ko` opens Korean directly, `?lang=en` English)
 
